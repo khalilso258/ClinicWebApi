@@ -219,6 +219,19 @@ namespace Clinic.Migrations
                     b.ToTable("ClinicMemberRoles", (string)null);
                 });
 
+            modelBuilder.Entity("Clinic.Models.Clinic.ClinicPatientNumberCounter", b =>
+                {
+                    b.Property<Guid>("ClinicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<long>("NextNumber")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("ClinicId");
+
+                    b.ToTable("ClinicPatientNumberCounters", (string)null);
+                });
+
             modelBuilder.Entity("Clinic.Models.Clinic.ClinicRole", b =>
                 {
                     b.Property<Guid>("Id")
@@ -285,6 +298,193 @@ namespace Clinic.Migrations
                     b.HasIndex("PermissionId");
 
                     b.ToTable("ClinicRolePermissions", (string)null);
+                });
+
+            modelBuilder.Entity("Clinic.Models.Clinic.Patient", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte?>("BloodType")
+                        .HasColumnType("tinyint");
+
+                    b.Property<Guid>("ClinicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedByUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateOnly?>("DateOfBirth")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<byte?>("Gender")
+                        .HasColumnType("tinyint");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("MedicalRecordNumber")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("NationalId")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("ProfileImageUrl")
+                        .HasMaxLength(2048)
+                        .HasColumnType("nvarchar(2048)");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("UpdatedByUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClinicId", "MedicalRecordNumber")
+                        .IsUnique();
+
+                    b.HasIndex("ClinicId", "PhoneNumber");
+
+                    b.HasIndex("ClinicId", "FirstName", "LastName");
+
+                    b.ToTable("Patients", (string)null);
+                });
+
+            modelBuilder.Entity("Clinic.Models.Clinic.PatientAddress", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("City")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<Guid>("ClinicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Country")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Details")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("District")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("EmergencyContactAlternatePhone")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("EmergencyContactName")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("EmergencyContactPhone")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("EmergencyContactRelationship")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<Guid>("PatientId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Street")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClinicId", "PatientId")
+                        .IsUnique();
+
+                    b.ToTable("PatientAddresses", (string)null);
+                });
+
+            modelBuilder.Entity("Clinic.Models.Clinic.PatientDocument", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ClinicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<byte>("DocumentType")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<long>("FileSize")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("FileUrl")
+                        .IsRequired()
+                        .HasMaxLength(2048)
+                        .HasColumnType("nvarchar(2048)");
+
+                    b.Property<Guid>("PatientId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("UploadedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("UploadedByUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClinicId", "PatientId", "UploadedAtUtc");
+
+                    b.ToTable("PatientDocuments", (string)null);
                 });
 
             modelBuilder.Entity("Clinic.Models.Clinic.Permission", b =>
@@ -429,6 +629,15 @@ namespace Clinic.Migrations
                     b.Navigation("ClinicRole");
                 });
 
+            modelBuilder.Entity("Clinic.Models.Clinic.ClinicPatientNumberCounter", b =>
+                {
+                    b.HasOne("Clinic.Models.Clinic.Clinic", null)
+                        .WithMany()
+                        .HasForeignKey("ClinicId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Clinic.Models.Clinic.ClinicRole", b =>
                 {
                     b.HasOne("Clinic.Models.Clinic.Clinic", "Clinic")
@@ -458,6 +667,41 @@ namespace Clinic.Migrations
                     b.Navigation("ClinicRole");
 
                     b.Navigation("Permission");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Clinic.Patient", b =>
+                {
+                    b.HasOne("Clinic.Models.Clinic.Clinic", "Clinic")
+                        .WithMany("Patients")
+                        .HasForeignKey("ClinicId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Clinic");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Clinic.PatientAddress", b =>
+                {
+                    b.HasOne("Clinic.Models.Clinic.Patient", "Patient")
+                        .WithOne("Address")
+                        .HasForeignKey("Clinic.Models.Clinic.PatientAddress", "ClinicId", "PatientId")
+                        .HasPrincipalKey("Clinic.Models.Clinic.Patient", "ClinicId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Patient");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Clinic.PatientDocument", b =>
+                {
+                    b.HasOne("Clinic.Models.Clinic.Patient", "Patient")
+                        .WithMany("Documents")
+                        .HasForeignKey("ClinicId", "PatientId")
+                        .HasPrincipalKey("ClinicId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Patient");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<System.Guid>", b =>
@@ -496,6 +740,8 @@ namespace Clinic.Migrations
                 {
                     b.Navigation("Members");
 
+                    b.Navigation("Patients");
+
                     b.Navigation("Roles");
                 });
 
@@ -509,6 +755,13 @@ namespace Clinic.Migrations
                     b.Navigation("MemberAssignments");
 
                     b.Navigation("Permissions");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Clinic.Patient", b =>
+                {
+                    b.Navigation("Address");
+
+                    b.Navigation("Documents");
                 });
 #pragma warning restore 612, 618
         }

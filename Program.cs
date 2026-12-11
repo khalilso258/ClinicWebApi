@@ -76,6 +76,9 @@ builder.Services.AddScoped<IClinicRegistrationService, ClinicRegistrationService
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 builder.Services.AddScoped<ITokenService, TokenService>();
 builder.Services.AddScoped<IConfirmationEmailSender, SmtpConfirmationEmailSender>();
+builder.Services.AddScoped<IPatientService, PatientService>();
+builder.Services.Configure<PatientDocumentOptions>(builder.Configuration.GetSection("PatientDocuments"));
+builder.Services.AddSingleton<IPatientDocumentStorage, LocalPatientDocumentStorage>();
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
@@ -87,7 +90,22 @@ builder.Services.AddCors(options =>
 builder.Services.AddControllers();
 
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = Microsoft.OpenApi.SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        In = Microsoft.OpenApi.ParameterLocation.Header,
+        Description = "Enter the access token returned by login. Swagger adds the Bearer prefix automatically."
+    });
+    options.AddSecurityRequirement(document => new Microsoft.OpenApi.OpenApiSecurityRequirement
+    {
+        [new Microsoft.OpenApi.OpenApiSecuritySchemeReference("Bearer", document)] = new List<string>()
+    });
+});
 
 var app = builder.Build();
 

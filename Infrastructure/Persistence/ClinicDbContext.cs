@@ -24,6 +24,9 @@ public class ClinicDbContext
     public DbSet<ClinicMemberRole> ClinicMemberRoles
         => Set<ClinicMemberRole>();
 
+    public DbSet<ClinicPatientNumberCounter> ClinicPatientNumberCounters
+        => Set<ClinicPatientNumberCounter>();
+
     public DbSet<ClinicRolePermission> ClinicRolePermissions
         => Set<ClinicRolePermission>();
 

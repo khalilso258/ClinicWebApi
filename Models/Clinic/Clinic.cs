@@ -24,4 +24,7 @@ public class Clinic
 
     public ICollection<ClinicRole> Roles { get; set; }
         = new List<ClinicRole>();
+
+    public ICollection<Patient> Patients { get; set; }
+        = new List<Patient>();
 }
