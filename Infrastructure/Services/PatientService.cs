@@ -1,5 +1,6 @@
 using Clinic.Contracts.Patients;
 using Clinic.Models.Clinic;
+using Clinic.Models.Physiotherapy;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
@@ -97,6 +98,63 @@ public sealed class PatientService(
                 EmergencyContactAlternatePhone = TrimOrNull(contact?.AlternatePhoneNumber)
             };
         }
+
+        if (request.MedicalConditions is { Count: > 0 })
+            dbContext.PatientMedicalConditions.AddRange(request.MedicalConditions.Select(item => new PatientMedicalCondition
+            {
+                Id = Guid.NewGuid(),
+                ClinicId = clinicId,
+                PatientId = patient.Id,
+                ConditionName = item.ConditionName.Trim(),
+                DiagnosedAt = item.DiagnosedAt,
+                Status = item.Status!.Value,
+                Notes = TrimOrNull(item.Notes),
+                CreatedAtUtc = now
+            }));
+
+        if (request.Surgeries is { Count: > 0 })
+            dbContext.PatientSurgeries.AddRange(request.Surgeries.Select(item => new PatientSurgery
+            {
+                Id = Guid.NewGuid(),
+                ClinicId = clinicId,
+                PatientId = patient.Id,
+                SurgeryName = item.SurgeryName.Trim(),
+                SurgeryDate = item.SurgeryDate,
+                Hospital = TrimOrNull(item.Hospital),
+                Notes = TrimOrNull(item.Notes),
+                CreatedAtUtc = now
+            }));
+
+        if (request.FamilyHistory is { Count: > 0 })
+            dbContext.PatientFamilyHistories.AddRange(request.FamilyHistory.Select(item => new PatientFamilyHistory
+            {
+                Id = Guid.NewGuid(),
+                ClinicId = clinicId,
+                PatientId = patient.Id,
+                Relationship = item.Relationship!.Value.ToString(),
+                ConditionName = item.ConditionName.Trim(),
+                IsCancer = item.IsCancer,
+                CancerType = TrimOrNull(item.CancerType),
+                Notes = TrimOrNull(item.Notes),
+                CreatedAtUtc = now
+            }));
+
+        if (request.Medications is { Count: > 0 })
+            dbContext.PatientMedications.AddRange(request.Medications.Select(item => new PatientMedication
+            {
+                Id = Guid.NewGuid(),
+                ClinicId = clinicId,
+                PatientId = patient.Id,
+                MedicationName = item.MedicationName.Trim(),
+                Purpose = item.Purpose.Trim(),
+                Dosage = TrimOrNull(item.Dosage),
+                Frequency = TrimOrNull(item.Frequency),
+                StartDate = item.StartDate,
+                EndDate = item.EndDate,
+                Status = item.Status!.Value,
+                Notes = TrimOrNull(item.Notes),
+                CreatedAtUtc = now
+            }));
 
         dbContext.Set<Patient>().Add(patient);
         await dbContext.SaveChangesAsync(cancellationToken);

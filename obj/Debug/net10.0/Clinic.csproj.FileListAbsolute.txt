@@ -168,3 +168,4 @@
 /home/khalil/Desktop/Clinic/Clinic/bin/Debug/net10.0/zh-Hant/Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 /home/khalil/Desktop/Clinic/Clinic/bin/Debug/net10.0/Microsoft.AspNetCore.Authentication.JwtBearer.dll
 /home/khalil/Desktop/Clinic/Clinic/bin/Debug/net10.0/Microsoft.Bcl.Cryptography.dll
+/home/khalil/Desktop/Clinic/Clinic/obj/Debug/net10.0/Clinic.sourcelink.json

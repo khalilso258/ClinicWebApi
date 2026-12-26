@@ -525,6 +525,1251 @@ namespace Clinic.Migrations
                     b.ToTable("Permissions", (string)null);
                 });
 
+            modelBuilder.Entity("Clinic.Models.Clinic.RefreshToken", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ClinicMemberId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("ExpiresAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("ReplacedByTokenId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("RevokedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<Guid>("TokenFamilyId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClinicMemberId");
+
+                    b.HasIndex("ReplacedByTokenId")
+                        .IsUnique()
+                        .HasFilter("[ReplacedByTokenId] IS NOT NULL");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.HasIndex("TokenFamilyId", "RevokedAtUtc");
+
+                    b.HasIndex("UserId", "ClinicMemberId");
+
+                    b.ToTable("RefreshTokens", (string)null);
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.BodyRegion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("NameAr")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("BodyRegions", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("a2000000-0000-0000-0000-000000000001"),
+                            Code = "HEAD_NECK",
+                            IsActive = true,
+                            Name = "Head and Neck"
+                        },
+                        new
+                        {
+                            Id = new Guid("a2000000-0000-0000-0000-000000000002"),
+                            Code = "SHOULDER",
+                            IsActive = true,
+                            Name = "Shoulder"
+                        },
+                        new
+                        {
+                            Id = new Guid("a2000000-0000-0000-0000-000000000003"),
+                            Code = "UPPER_LIMB",
+                            IsActive = true,
+                            Name = "Upper Limb"
+                        },
+                        new
+                        {
+                            Id = new Guid("a2000000-0000-0000-0000-000000000004"),
+                            Code = "SPINE",
+                            IsActive = true,
+                            Name = "Spine"
+                        },
+                        new
+                        {
+                            Id = new Guid("a2000000-0000-0000-0000-000000000005"),
+                            Code = "HIP_PELVIS",
+                            IsActive = true,
+                            Name = "Hip and Pelvis"
+                        },
+                        new
+                        {
+                            Id = new Guid("a2000000-0000-0000-0000-000000000006"),
+                            Code = "LOWER_LIMB",
+                            IsActive = true,
+                            Name = "Lower Limb"
+                        });
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.ClinicSpecialty", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("ActivatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("ClinicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("SpecialtyId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("ClinicId", "Id");
+
+                    b.HasIndex("SpecialtyId");
+
+                    b.HasIndex("ClinicId", "SpecialtyId")
+                        .IsUnique();
+
+                    b.ToTable("ClinicSpecialties", (string)null);
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.Exercise", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("BodyRegionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<string>("Equipment")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Instructions")
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("NormalizedName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<Guid?>("OwnerClinicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("OwnerScopeId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier")
+                        .HasDefaultValue(new Guid("00000000-0000-0000-0000-000000000000"));
+
+                    b.Property<Guid?>("TargetMuscleId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("VideoUrl")
+                        .HasMaxLength(2048)
+                        .HasColumnType("nvarchar(2048)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BodyRegionId");
+
+                    b.HasIndex("TargetMuscleId");
+
+                    b.HasIndex("OwnerClinicId", "NormalizedName")
+                        .IsUnique()
+                        .HasFilter("[OwnerClinicId] IS NOT NULL");
+
+                    b.ToTable("Exercises", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Exercises_OwnerScope", "([OwnerClinicId] IS NULL AND [OwnerScopeId] = '00000000-0000-0000-0000-000000000000') OR ([OwnerClinicId] IS NOT NULL AND [OwnerScopeId] = [OwnerClinicId])");
+                        });
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.HomeExercisePrescription", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ClinicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateOnly?>("EndDate")
+                        .HasColumnType("date");
+
+                    b.Property<Guid>("ExerciseId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ExerciseNameSnapshot")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<Guid>("ExerciseOwnerScopeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Frequency")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int?>("HoldSeconds")
+                        .HasColumnType("int");
+
+                    b.Property<string>("InstructionsSnapshot")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<Guid?>("PrescribedDuringSessionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("Repetitions")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Sets")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly?>("StartDate")
+                        .HasColumnType("date");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("tinyint");
+
+                    b.Property<Guid>("TreatmentPlanId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClinicId");
+
+                    b.HasIndex("ClinicId", "PrescribedDuringSessionId");
+
+                    b.HasIndex("ClinicId", "TreatmentPlanId");
+
+                    b.HasIndex("ExerciseOwnerScopeId", "ExerciseId");
+
+                    b.ToTable("HomeExercisePrescriptions", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_HomeExercisePrescriptions_ExerciseOwner", "[ExerciseOwnerScopeId] = '00000000-0000-0000-0000-000000000000' OR [ExerciseOwnerScopeId] = [ClinicId]");
+
+                            t.HasCheckConstraint("CK_HomeExercisePrescriptions_Nonnegative", "([Sets] IS NULL OR [Sets] > 0) AND ([Repetitions] IS NULL OR [Repetitions] > 0) AND ([HoldSeconds] IS NULL OR [HoldSeconds] > 0)");
+                        });
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.Muscle", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("BodyRegionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("NameAr")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BodyRegionId");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("Muscles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("a2100000-0000-0000-0000-000000000001"),
+                            BodyRegionId = new Guid("a2000000-0000-0000-0000-000000000002"),
+                            Code = "TRAPEZIUS",
+                            IsActive = true,
+                            Name = "Trapezius"
+                        },
+                        new
+                        {
+                            Id = new Guid("a2100000-0000-0000-0000-000000000002"),
+                            BodyRegionId = new Guid("a2000000-0000-0000-0000-000000000002"),
+                            Code = "DELTOID",
+                            IsActive = true,
+                            Name = "Deltoid"
+                        },
+                        new
+                        {
+                            Id = new Guid("a2100000-0000-0000-0000-000000000003"),
+                            BodyRegionId = new Guid("a2000000-0000-0000-0000-000000000003"),
+                            Code = "BICEPS_BRACHII",
+                            IsActive = true,
+                            Name = "Biceps brachii"
+                        },
+                        new
+                        {
+                            Id = new Guid("a2100000-0000-0000-0000-000000000004"),
+                            BodyRegionId = new Guid("a2000000-0000-0000-0000-000000000003"),
+                            Code = "TRICEPS_BRACHII",
+                            IsActive = true,
+                            Name = "Triceps brachii"
+                        },
+                        new
+                        {
+                            Id = new Guid("a2100000-0000-0000-0000-000000000005"),
+                            BodyRegionId = new Guid("a2000000-0000-0000-0000-000000000002"),
+                            Code = "PECTORALIS_MAJOR",
+                            IsActive = true,
+                            Name = "Pectoralis major"
+                        },
+                        new
+                        {
+                            Id = new Guid("a2100000-0000-0000-0000-000000000006"),
+                            BodyRegionId = new Guid("a2000000-0000-0000-0000-000000000004"),
+                            Code = "LATISSIMUS_DORSI",
+                            IsActive = true,
+                            Name = "Latissimus dorsi"
+                        },
+                        new
+                        {
+                            Id = new Guid("a2100000-0000-0000-0000-000000000007"),
+                            BodyRegionId = new Guid("a2000000-0000-0000-0000-000000000006"),
+                            Code = "RECTUS_FEMORIS",
+                            IsActive = true,
+                            Name = "Rectus femoris"
+                        },
+                        new
+                        {
+                            Id = new Guid("a2100000-0000-0000-0000-000000000008"),
+                            BodyRegionId = new Guid("a2000000-0000-0000-0000-000000000006"),
+                            Code = "BICEPS_FEMORIS",
+                            IsActive = true,
+                            Name = "Biceps femoris"
+                        },
+                        new
+                        {
+                            Id = new Guid("a2100000-0000-0000-0000-000000000009"),
+                            BodyRegionId = new Guid("a2000000-0000-0000-0000-000000000006"),
+                            Code = "GASTROCNEMIUS",
+                            IsActive = true,
+                            Name = "Gastrocnemius"
+                        },
+                        new
+                        {
+                            Id = new Guid("a2100000-0000-0000-0000-000000000010"),
+                            BodyRegionId = new Guid("a2000000-0000-0000-0000-000000000005"),
+                            Code = "GLUTEUS_MAXIMUS",
+                            IsActive = true,
+                            Name = "Gluteus maximus"
+                        });
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.MuscleStrengthMeasurement", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AssessmentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ClinicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("MuscleId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<byte>("Side")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte>("StrengthGrade")
+                        .HasColumnType("tinyint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClinicId");
+
+                    b.HasIndex("MuscleId");
+
+                    b.HasIndex("ClinicId", "AssessmentId");
+
+                    b.HasIndex("AssessmentId", "MuscleId", "Side")
+                        .IsUnique();
+
+                    b.ToTable("MuscleStrengthMeasurements", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_MuscleStrengthMeasurements_Grade", "[StrengthGrade] BETWEEN 0 AND 5");
+                        });
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.MuscleToneMeasurement", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AssessmentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ClinicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("MuscleId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<byte>("Side")
+                        .HasColumnType("tinyint");
+
+                    b.Property<Guid>("ToneGradeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClinicId");
+
+                    b.HasIndex("MuscleId");
+
+                    b.HasIndex("ToneGradeId");
+
+                    b.HasIndex("ClinicId", "AssessmentId");
+
+                    b.HasIndex("AssessmentId", "MuscleId", "Side")
+                        .IsUnique();
+
+                    b.ToTable("MuscleToneMeasurements", (string)null);
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.MuscleToneScale", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("MuscleToneScales", (string)null);
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.MuscleToneScaleGrade", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<decimal?>("NumericValue")
+                        .HasPrecision(8, 2)
+                        .HasColumnType("decimal(8,2)");
+
+                    b.Property<Guid>("ScaleId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ScaleId", "Code")
+                        .IsUnique();
+
+                    b.HasIndex("ScaleId", "SortOrder")
+                        .IsUnique();
+
+                    b.ToTable("MuscleToneScaleGrades", (string)null);
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PatientFamilyHistory", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CancerType")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<Guid>("ClinicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ConditionName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsCancer")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<Guid>("PatientId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Relationship")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClinicId");
+
+                    b.HasIndex("ClinicId", "PatientId");
+
+                    b.ToTable("PatientFamilyHistories", (string)null);
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PatientMedicalCondition", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ClinicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ConditionName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateOnly?>("DiagnosedAt")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<Guid>("PatientId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("tinyint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClinicId");
+
+                    b.HasIndex("ClinicId", "PatientId");
+
+                    b.ToTable("PatientMedicalConditions", (string)null);
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PatientMedication", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ClinicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Dosage")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateOnly?>("EndDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Frequency")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("MedicationName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<Guid>("PatientId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Purpose")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateOnly?>("StartDate")
+                        .HasColumnType("date");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("tinyint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClinicId");
+
+                    b.HasIndex("ClinicId", "PatientId");
+
+                    b.ToTable("PatientMedications", (string)null);
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PatientSurgery", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ClinicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Hospital")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<Guid>("PatientId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateOnly?>("SurgeryDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("SurgeryName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClinicId");
+
+                    b.HasIndex("ClinicId", "PatientId");
+
+                    b.ToTable("PatientSurgeries", (string)null);
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PhysiotherapyAssessment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("AssessmentDateUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<byte>("AssessmentType")
+                        .HasColumnType("tinyint");
+
+                    b.Property<Guid>("ClinicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedByUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("EpisodeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Notes")
+                        .IsRequired()
+                        .HasMaxLength(6000)
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<byte?>("PainLevel")
+                        .HasColumnType("tinyint");
+
+                    b.Property<Guid?>("SessionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasAlternateKey("ClinicId", "EpisodeId", "Id");
+
+                    b.HasIndex("CreatedByUserId");
+
+                    b.HasIndex("ClinicId", "EpisodeId");
+
+                    b.HasIndex("ClinicId", "EpisodeId", "SessionId");
+
+                    b.ToTable("PhysiotherapyAssessments", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_PhysiotherapyAssessments_PainLevel", "[PainLevel] IS NULL OR [PainLevel] BETWEEN 0 AND 10");
+                        });
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PhysiotherapyEpisode", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("AffectedBodyRegionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ClinicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("ClinicSpecialtyEnabled")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<Guid>("ClinicSpecialtyId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ComplaintDescription")
+                        .IsRequired()
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedByUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("EndDateUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("MainComplaint")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<Guid>("PatientId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("StartDateUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("tinyint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AffectedBodyRegionId");
+
+                    b.HasIndex("CreatedByUserId");
+
+                    b.HasIndex("ClinicId", "PatientId");
+
+                    b.HasIndex("ClinicId", "ClinicSpecialtyId", "ClinicSpecialtyEnabled");
+
+                    b.ToTable("PhysiotherapyEpisodes", (string)null);
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PhysiotherapyEpisodePrecaution", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ClinicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<Guid>("EpisodeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<byte>("Severity")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClinicId");
+
+                    b.HasIndex("ClinicId", "EpisodeId");
+
+                    b.ToTable("PhysiotherapyEpisodePrecautions", (string)null);
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PhysiotherapySession", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("AppointmentAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("AssessmentNotes")
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<Guid>("ClinicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("CompletedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedByUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("EpisodeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("GeneralNotes")
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<byte?>("ImprovementRating")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte?>("PainAfter")
+                        .HasColumnType("tinyint");
+
+                    b.Property<byte?>("PainBefore")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("PostTreatmentEvaluation")
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<string>("PreTreatmentEvaluation")
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<string>("Recommendations")
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<int>("SessionNumber")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("StartedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("tinyint");
+
+                    b.Property<Guid?>("TreatmentPlanId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("TreatmentSummary")
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedByUserId");
+
+                    b.HasIndex("ClinicId", "EpisodeId", "SessionNumber")
+                        .IsUnique();
+
+                    b.HasIndex("ClinicId", "EpisodeId", "TreatmentPlanId");
+
+                    b.ToTable("PhysiotherapySessions", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_PhysiotherapySessions_Improvement", "[ImprovementRating] IS NULL OR [ImprovementRating] BETWEEN 1 AND 5");
+
+                            t.HasCheckConstraint("CK_PhysiotherapySessions_Number", "[SessionNumber] > 0");
+
+                            t.HasCheckConstraint("CK_PhysiotherapySessions_PainAfter", "[PainAfter] IS NULL OR [PainAfter] BETWEEN 0 AND 10");
+
+                            t.HasCheckConstraint("CK_PhysiotherapySessions_PainBefore", "[PainBefore] IS NULL OR [PainBefore] BETWEEN 0 AND 10");
+                        });
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PhysiotherapySessionTreatment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ClinicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<int?>("DurationMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("Parameters")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<Guid>("SessionId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TreatmentMethodId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClinicId");
+
+                    b.HasIndex("TreatmentMethodId");
+
+                    b.HasIndex("ClinicId", "SessionId");
+
+                    b.ToTable("PhysiotherapySessionTreatments", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_PhysiotherapySessionTreatments_Duration", "[DurationMinutes] IS NULL OR [DurationMinutes] > 0");
+                        });
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PhysiotherapyTreatmentMethod", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("PhysiotherapyTreatmentMethods", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("a3000000-0000-0000-0000-000000000001"),
+                            Code = "MANUAL_THERAPY",
+                            IsActive = true,
+                            Name = "Manual Therapy"
+                        },
+                        new
+                        {
+                            Id = new Guid("a3000000-0000-0000-0000-000000000002"),
+                            Code = "THERAPEUTIC_EXERCISES",
+                            IsActive = true,
+                            Name = "Therapeutic Exercises"
+                        },
+                        new
+                        {
+                            Id = new Guid("a3000000-0000-0000-0000-000000000003"),
+                            Code = "ELECTRICAL_STIMULATION",
+                            IsActive = true,
+                            Name = "Electrical Stimulation"
+                        },
+                        new
+                        {
+                            Id = new Guid("a3000000-0000-0000-0000-000000000004"),
+                            Code = "ULTRASOUND_THERAPY",
+                            IsActive = true,
+                            Name = "Ultrasound Therapy"
+                        },
+                        new
+                        {
+                            Id = new Guid("a3000000-0000-0000-0000-000000000005"),
+                            Code = "HEAT_THERAPY",
+                            IsActive = true,
+                            Name = "Heat Therapy"
+                        });
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PhysiotherapyTreatmentPlan", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ClinicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedByUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateOnly?>("EndDate")
+                        .HasColumnType("date");
+
+                    b.Property<Guid>("EpisodeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("ExpectedSessions")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("FrequencyPerWeek")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(4000)
+                        .HasColumnType("nvarchar(4000)");
+
+                    b.Property<DateOnly?>("StartDate")
+                        .HasColumnType("date");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("tinyint");
+
+                    b.Property<string>("TreatmentStrategy")
+                        .IsRequired()
+                        .HasMaxLength(5000)
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("VersionNumber")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CreatedByUserId");
+
+                    b.HasIndex("ClinicId", "EpisodeId", "VersionNumber")
+                        .IsUnique();
+
+                    b.ToTable("PhysiotherapyTreatmentPlans", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_PhysiotherapyTreatmentPlans_Version", "[VersionNumber] > 0");
+                        });
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PhysiotherapyTreatmentPlanGoal", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ClinicId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<byte>("Status")
+                        .HasColumnType("tinyint");
+
+                    b.Property<DateOnly?>("TargetDate")
+                        .HasColumnType("date");
+
+                    b.Property<Guid>("TreatmentPlanId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClinicId");
+
+                    b.HasIndex("ClinicId", "TreatmentPlanId");
+
+                    b.ToTable("PhysiotherapyTreatmentPlanGoals", (string)null);
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.Specialty", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("Specialties", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000001"),
+                            Code = "PHYSIOTHERAPY",
+                            IsActive = true,
+                            Name = "Physiotherapy"
+                        });
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<System.Guid>", b =>
                 {
                     b.Property<int>("Id")
@@ -704,6 +1949,370 @@ namespace Clinic.Migrations
                     b.Navigation("Patient");
                 });
 
+            modelBuilder.Entity("Clinic.Models.Clinic.RefreshToken", b =>
+                {
+                    b.HasOne("Clinic.Models.Clinic.ClinicMember", "ClinicMember")
+                        .WithMany()
+                        .HasForeignKey("ClinicMemberId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("Clinic.Models.Clinic.RefreshToken", "ReplacedByToken")
+                        .WithMany()
+                        .HasForeignKey("ReplacedByTokenId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("Clinic.Models.Clinic.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("ClinicMember");
+
+                    b.Navigation("ReplacedByToken");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.ClinicSpecialty", b =>
+                {
+                    b.HasOne("Clinic.Models.Clinic.Clinic", "Clinic")
+                        .WithMany()
+                        .HasForeignKey("ClinicId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Clinic.Models.Physiotherapy.Specialty", "Specialty")
+                        .WithMany("ClinicSpecialties")
+                        .HasForeignKey("SpecialtyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Clinic");
+
+                    b.Navigation("Specialty");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.Exercise", b =>
+                {
+                    b.HasOne("Clinic.Models.Physiotherapy.BodyRegion", "BodyRegion")
+                        .WithMany()
+                        .HasForeignKey("BodyRegionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Clinic.Models.Clinic.Clinic", "OwnerClinic")
+                        .WithMany()
+                        .HasForeignKey("OwnerClinicId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Clinic.Models.Physiotherapy.Muscle", "TargetMuscle")
+                        .WithMany()
+                        .HasForeignKey("TargetMuscleId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("BodyRegion");
+
+                    b.Navigation("OwnerClinic");
+
+                    b.Navigation("TargetMuscle");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.HomeExercisePrescription", b =>
+                {
+                    b.HasOne("Clinic.Models.Physiotherapy.PhysiotherapySession", "PrescribedDuringSession")
+                        .WithMany("ExercisePrescriptions")
+                        .HasForeignKey("ClinicId", "PrescribedDuringSessionId")
+                        .HasPrincipalKey("ClinicId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Clinic.Models.Physiotherapy.PhysiotherapyTreatmentPlan", "TreatmentPlan")
+                        .WithMany("ExercisePrescriptions")
+                        .HasForeignKey("ClinicId", "TreatmentPlanId")
+                        .HasPrincipalKey("ClinicId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Clinic.Models.Physiotherapy.Exercise", "Exercise")
+                        .WithMany()
+                        .HasForeignKey("ExerciseOwnerScopeId", "ExerciseId")
+                        .HasPrincipalKey("OwnerScopeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Exercise");
+
+                    b.Navigation("PrescribedDuringSession");
+
+                    b.Navigation("TreatmentPlan");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.Muscle", b =>
+                {
+                    b.HasOne("Clinic.Models.Physiotherapy.BodyRegion", "BodyRegion")
+                        .WithMany("Muscles")
+                        .HasForeignKey("BodyRegionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("BodyRegion");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.MuscleStrengthMeasurement", b =>
+                {
+                    b.HasOne("Clinic.Models.Physiotherapy.Muscle", "Muscle")
+                        .WithMany()
+                        .HasForeignKey("MuscleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Clinic.Models.Physiotherapy.PhysiotherapyAssessment", "Assessment")
+                        .WithMany("StrengthMeasurements")
+                        .HasForeignKey("ClinicId", "AssessmentId")
+                        .HasPrincipalKey("ClinicId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Assessment");
+
+                    b.Navigation("Muscle");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.MuscleToneMeasurement", b =>
+                {
+                    b.HasOne("Clinic.Models.Physiotherapy.Muscle", "Muscle")
+                        .WithMany()
+                        .HasForeignKey("MuscleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Clinic.Models.Physiotherapy.MuscleToneScaleGrade", "ToneGrade")
+                        .WithMany()
+                        .HasForeignKey("ToneGradeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Clinic.Models.Physiotherapy.PhysiotherapyAssessment", "Assessment")
+                        .WithMany("ToneMeasurements")
+                        .HasForeignKey("ClinicId", "AssessmentId")
+                        .HasPrincipalKey("ClinicId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Assessment");
+
+                    b.Navigation("Muscle");
+
+                    b.Navigation("ToneGrade");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.MuscleToneScaleGrade", b =>
+                {
+                    b.HasOne("Clinic.Models.Physiotherapy.MuscleToneScale", "Scale")
+                        .WithMany("Grades")
+                        .HasForeignKey("ScaleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Scale");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PatientFamilyHistory", b =>
+                {
+                    b.HasOne("Clinic.Models.Clinic.Patient", "Patient")
+                        .WithMany()
+                        .HasForeignKey("ClinicId", "PatientId")
+                        .HasPrincipalKey("ClinicId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Patient");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PatientMedicalCondition", b =>
+                {
+                    b.HasOne("Clinic.Models.Clinic.Patient", "Patient")
+                        .WithMany()
+                        .HasForeignKey("ClinicId", "PatientId")
+                        .HasPrincipalKey("ClinicId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Patient");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PatientMedication", b =>
+                {
+                    b.HasOne("Clinic.Models.Clinic.Patient", "Patient")
+                        .WithMany()
+                        .HasForeignKey("ClinicId", "PatientId")
+                        .HasPrincipalKey("ClinicId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Patient");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PatientSurgery", b =>
+                {
+                    b.HasOne("Clinic.Models.Clinic.Patient", "Patient")
+                        .WithMany()
+                        .HasForeignKey("ClinicId", "PatientId")
+                        .HasPrincipalKey("ClinicId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Patient");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PhysiotherapyAssessment", b =>
+                {
+                    b.HasOne("Clinic.Models.Clinic.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("CreatedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Clinic.Models.Physiotherapy.PhysiotherapyEpisode", "Episode")
+                        .WithMany()
+                        .HasForeignKey("ClinicId", "EpisodeId")
+                        .HasPrincipalKey("ClinicId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Clinic.Models.Physiotherapy.PhysiotherapySession", "Session")
+                        .WithMany("Assessments")
+                        .HasForeignKey("ClinicId", "EpisodeId", "SessionId")
+                        .HasPrincipalKey("ClinicId", "EpisodeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Episode");
+
+                    b.Navigation("Session");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PhysiotherapyEpisode", b =>
+                {
+                    b.HasOne("Clinic.Models.Physiotherapy.BodyRegion", "AffectedBodyRegion")
+                        .WithMany()
+                        .HasForeignKey("AffectedBodyRegionId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Clinic.Models.Clinic.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("CreatedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Clinic.Models.Clinic.Patient", "Patient")
+                        .WithMany()
+                        .HasForeignKey("ClinicId", "PatientId")
+                        .HasPrincipalKey("ClinicId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Clinic.Models.Physiotherapy.ClinicSpecialty", "ClinicSpecialty")
+                        .WithMany()
+                        .HasForeignKey("ClinicId", "ClinicSpecialtyId", "ClinicSpecialtyEnabled")
+                        .HasPrincipalKey("ClinicId", "Id", "IsEnabled")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AffectedBodyRegion");
+
+                    b.Navigation("ClinicSpecialty");
+
+                    b.Navigation("Patient");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PhysiotherapyEpisodePrecaution", b =>
+                {
+                    b.HasOne("Clinic.Models.Physiotherapy.PhysiotherapyEpisode", "Episode")
+                        .WithMany()
+                        .HasForeignKey("ClinicId", "EpisodeId")
+                        .HasPrincipalKey("ClinicId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Episode");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PhysiotherapySession", b =>
+                {
+                    b.HasOne("Clinic.Models.Clinic.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("CreatedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Clinic.Models.Physiotherapy.PhysiotherapyEpisode", "Episode")
+                        .WithMany()
+                        .HasForeignKey("ClinicId", "EpisodeId")
+                        .HasPrincipalKey("ClinicId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Clinic.Models.Physiotherapy.PhysiotherapyTreatmentPlan", "TreatmentPlan")
+                        .WithMany("Sessions")
+                        .HasForeignKey("ClinicId", "EpisodeId", "TreatmentPlanId")
+                        .HasPrincipalKey("ClinicId", "EpisodeId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Episode");
+
+                    b.Navigation("TreatmentPlan");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PhysiotherapySessionTreatment", b =>
+                {
+                    b.HasOne("Clinic.Models.Physiotherapy.PhysiotherapyTreatmentMethod", "TreatmentMethod")
+                        .WithMany()
+                        .HasForeignKey("TreatmentMethodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Clinic.Models.Physiotherapy.PhysiotherapySession", "Session")
+                        .WithMany("Treatments")
+                        .HasForeignKey("ClinicId", "SessionId")
+                        .HasPrincipalKey("ClinicId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Session");
+
+                    b.Navigation("TreatmentMethod");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PhysiotherapyTreatmentPlan", b =>
+                {
+                    b.HasOne("Clinic.Models.Clinic.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("CreatedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Clinic.Models.Physiotherapy.PhysiotherapyEpisode", "Episode")
+                        .WithMany()
+                        .HasForeignKey("ClinicId", "EpisodeId")
+                        .HasPrincipalKey("ClinicId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Episode");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PhysiotherapyTreatmentPlanGoal", b =>
+                {
+                    b.HasOne("Clinic.Models.Physiotherapy.PhysiotherapyTreatmentPlan", "TreatmentPlan")
+                        .WithMany("Goals")
+                        .HasForeignKey("ClinicId", "TreatmentPlanId")
+                        .HasPrincipalKey("ClinicId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("TreatmentPlan");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<System.Guid>", b =>
                 {
                     b.HasOne("Clinic.Models.Clinic.ApplicationUser", null)
@@ -762,6 +2371,46 @@ namespace Clinic.Migrations
                     b.Navigation("Address");
 
                     b.Navigation("Documents");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.BodyRegion", b =>
+                {
+                    b.Navigation("Muscles");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.MuscleToneScale", b =>
+                {
+                    b.Navigation("Grades");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PhysiotherapyAssessment", b =>
+                {
+                    b.Navigation("StrengthMeasurements");
+
+                    b.Navigation("ToneMeasurements");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PhysiotherapySession", b =>
+                {
+                    b.Navigation("Assessments");
+
+                    b.Navigation("ExercisePrescriptions");
+
+                    b.Navigation("Treatments");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.PhysiotherapyTreatmentPlan", b =>
+                {
+                    b.Navigation("ExercisePrescriptions");
+
+                    b.Navigation("Goals");
+
+                    b.Navigation("Sessions");
+                });
+
+            modelBuilder.Entity("Clinic.Models.Physiotherapy.Specialty", b =>
+                {
+                    b.Navigation("ClinicSpecialties");
                 });
 #pragma warning restore 612, 618
         }
